@@ -60,6 +60,7 @@ public class BookingRequestActivity extends AppCompatActivity {
         etRequestId.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+<<<<<<< HEAD
 
             }
 
@@ -76,6 +77,24 @@ public class BookingRequestActivity extends AppCompatActivity {
             }
 
             @Override
+=======
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                keyword = charSequence.toString().trim();
+
+                if (keyword.isEmpty()) {
+                    checkUserType(user.getEmail(), "b");
+                } else {
+                    checkUserType(user.getEmail(), "a");
+                }
+
+            }
+
+            @Override
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
             public void afterTextChanged(Editable editable) {
 
             }
@@ -111,9 +130,15 @@ public class BookingRequestActivity extends AppCompatActivity {
                             }
 
                             if (field != null) {
+<<<<<<< HEAD
                                 if(type.equals("a")){
                                     searchBookingRequests(keyword,userType);
                                 }else{
+=======
+                                if (type.equals("a")) {
+                                    searchBookingRequests(keyword, userType);
+                                } else {
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                                     loadBookingRequests(field, userEmail, userType);
                                 }
                             } else {
@@ -127,15 +152,33 @@ public class BookingRequestActivity extends AppCompatActivity {
     }
 
     private void loadBookingRequests(final String field, final String userEmail, final String userType) {
+<<<<<<< HEAD
         db.collection("interview_request").whereEqualTo(field, userEmail).get()
                 .addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull com.google.android.gms.tasks.Task<QuerySnapshot> task) {
                         if (task.isSuccessful() && !task.getResult().isEmpty()) {
+=======
+        db.collection("interview_request")
+                .whereEqualTo(field, userEmail)
+                .orderBy("postTime", Query.Direction.DESCENDING)
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Log.e("Firestore", "Listen failed.", error);
+                        return;
+                    }
+
+                    if (value != null) {
+                        // 清除舊的資料，避免重複
+                        bookingRequests.clear();
+
+                        if (!value.isEmpty()) {
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                             tvNoRecord.setVisibility(View.GONE);
                             recyclerView.setVisibility(View.VISIBLE);
                             bookingRequests.clear();
 
+<<<<<<< HEAD
                             for (QueryDocumentSnapshot document : task.getResult()) {
                                 final String docId = document.getId();
                                 final String employeeEmail = document.getString("employeeEmail");
@@ -153,14 +196,26 @@ public class BookingRequestActivity extends AppCompatActivity {
                                 }
 
                                 getName(docId,employeeEmail, employerEmail, userStatus);
+=======
+                            for (QueryDocumentSnapshot document : value) {
+                                final String docId = document.getString("docId");
+                                final String employeeEmail = document.getString("employeeEmail");
+                                final String employerEmail = document.getString("employerEmail");
+                                final String agentState = document.getString("agentState");
+                                final String translatorState = document.getString("translatorState");
+                                final String employeeState = document.getString("employeeState");
+                                final String employerState = document.getString("employerState");
+
+                                getName(docId, employeeEmail, employerEmail, userType, agentState, translatorState, employeeState, employerState);
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                             }
                         } else {
-                            bookingRequests.clear();
-                            adapter.notifyDataSetChanged();
                             tvNoRecord.setVisibility(View.VISIBLE);
                             recyclerView.setVisibility(View.GONE);
                         }
                     }
+                    // 通知適配器資料已更新
+                    adapter.notifyDataSetChanged();
                 });
     }
 
@@ -169,15 +224,30 @@ public class BookingRequestActivity extends AppCompatActivity {
                 .orderBy("docId")
                 .startAt(keyword)
                 .endAt(keyword + "\uf8ff")
+<<<<<<< HEAD
                 .get()
                 .addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull com.google.android.gms.tasks.Task<QuerySnapshot> task) {
                         if (task.isSuccessful() && !task.getResult().isEmpty()) {
+=======
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Log.e("Firestore", "Search failed.", error);
+                        return;
+                    }
+
+                    if (value != null) {
+                        // 清除舊的資料，避免重複
+                        bookingRequests.clear();
+
+                        if (!value.isEmpty()) {
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                             tvNoRecord.setVisibility(View.GONE);
                             recyclerView.setVisibility(View.VISIBLE);
                             bookingRequests.clear();
 
+<<<<<<< HEAD
                             for (QueryDocumentSnapshot document : task.getResult()) {
                                 final String docId = document.getString("docId");
                                 final String employeeEmail = document.getString("employeeEmail");
@@ -195,17 +265,30 @@ public class BookingRequestActivity extends AppCompatActivity {
                                 }
 
                                 getName(docId,employeeEmail, employerEmail, userStatus);
+=======
+                            for (QueryDocumentSnapshot document : value) {
+                                final String docId = document.getString("docId");
+                                final String employeeEmail = document.getString("employeeEmail");
+                                final String employerEmail = document.getString("employerEmail");
+                                final String agentState = document.getString("agentState");
+                                final String translatorState = document.getString("translatorState");
+                                final String employeeState = document.getString("employeeState");
+                                final String employerState = document.getString("employerState");
+
+                                getName(docId, employeeEmail, employerEmail, userType, agentState, translatorState, employeeState, employerState);
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                             }
                         } else {
-                            bookingRequests.clear();
-                            adapter.notifyDataSetChanged();
                             tvNoRecord.setVisibility(View.VISIBLE);
                             recyclerView.setVisibility(View.GONE);
                         }
                     }
+                    // 通知適配器資料已更新
+                    adapter.notifyDataSetChanged();
                 });
     }
 
+<<<<<<< HEAD
     private void getName(final String docId,final String employeeEmail, final String employerEmail, final String userStatus) {
         final HashMap<String, String> requestData = new HashMap<>();
 
@@ -236,6 +319,42 @@ public class BookingRequestActivity extends AppCompatActivity {
                                     }
                                 });
                     }
+=======
+    private void getName(final String docId, final String employeeEmail, final String employerEmail, final String userType,
+                         final String agentState, final String translatorState, final String employeeState, final String employerState) {
+        final HashMap<String, String> requestData = new HashMap<>();
+
+        if (docId == null || docId.isEmpty()) {
+            return;
+        }
+
+        db.collection("MaidInfo").whereEqualTo("email", employeeEmail).get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && !task.getResult().isEmpty()) {
+                        requestData.put("helperName", task.getResult().getDocuments().get(0).getString("name"));
+                    } else {
+                        requestData.put("helperName", "Unknown");
+                    }
+
+                    db.collection("users").whereEqualTo("email", employerEmail).get()
+                            .addOnCompleteListener(userTask -> {
+                                if (userTask.isSuccessful() && !userTask.getResult().isEmpty()) {
+                                    requestData.put("userName", userTask.getResult().getDocuments().get(0).getString("lastName") + " " + userTask.getResult().getDocuments().get(0).getString("firstName"));
+                                } else {
+                                    requestData.put("userName", "Unknown");
+                                }
+
+                                requestData.put("docId", docId);
+                                requestData.put("userType", userType);
+                                requestData.put("agentState", agentState);
+                                requestData.put("translatorState", translatorState);
+                                requestData.put("employeeState", employeeState);
+                                requestData.put("employerState", employerState);
+
+                                bookingRequests.add(requestData);
+                                adapter.notifyDataSetChanged();
+                            });
+>>>>>>> parent of 33378b8 (Update BookingRequestActivity.java)
                 });
     }
 }
