@@ -122,7 +122,6 @@ public class HiringManagementActivity extends AppCompatActivity {
                         if (task.isSuccessful()) {
 
                             if (!task.getResult().isEmpty()) {
-                                // 有對應記錄，顯示更新區
                                 llUpdate.setAlpha(0f);
                                 llUpdate.setVisibility(View.VISIBLE);
                                 ObjectAnimator fadeIn = ObjectAnimator.ofFloat(llUpdate, "alpha", 0f, 1f);
@@ -146,7 +145,6 @@ public class HiringManagementActivity extends AppCompatActivity {
 
                             }
                             else {
-                                // 冇對應記錄，顯示註冊區
                                 llRegistration.setAlpha(0f);
                                 llRegistration.setVisibility(View.VISIBLE);
                                 ObjectAnimator fadeIn = ObjectAnimator.ofFloat(llRegistration, "alpha", 0f, 1f);
@@ -237,7 +235,6 @@ public class HiringManagementActivity extends AppCompatActivity {
                                                                     Toast.makeText(HiringManagementActivity.this, "Error updating document", Toast.LENGTH_SHORT).show();
                                                                 }
                                                             });
-
 
                                                     if (bookingID != null && !bookingID.trim().isEmpty()){
                                                         washingtonRef = db.collection("booking").document(bookingID);

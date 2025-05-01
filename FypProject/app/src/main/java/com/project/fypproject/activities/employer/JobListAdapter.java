@@ -49,28 +49,28 @@ public class JobListAdapter extends RecyclerView.Adapter<JobListAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HelperInfo helperInfo = helperInfoList.get(position);
 
-        // 確保使用正確的屬性名稱獲取圖片 URL
-        String imageUrl = helperInfo.getImage_url(); // 或 helperInfo.getImg_url()，取決於 HelperInfo 類的定義
 
-        // 清除舊圖片以防重複使用 ViewHolder 導致圖片錯亂
+        String imageUrl = helperInfo.getImage_url();
+
+
         holder.imgUserIcon.setImageDrawable(null);
 
         if (imageUrl != null && !imageUrl.isEmpty()) {
             if (imageUrl.startsWith("gs://")) {
-                // 處理 Firebase Storage URL
+
                 StorageReference storageRef = FirebaseStorage.getInstance().getReferenceFromUrl(imageUrl);
                 storageRef.getDownloadUrl().addOnSuccessListener(uri -> {
                     Glide.with(context)
                             .load(uri)
-                            .placeholder(R.drawable.default_profile) // 添加佔位圖
-                            .error(R.drawable.default_profile) // 添加錯誤圖
+                            .placeholder(R.drawable.default_profile)
+                            .error(R.drawable.default_profile)
                             .into(holder.imgUserIcon);
                 }).addOnFailureListener(e -> {
                     holder.imgUserIcon.setImageResource(R.drawable.default_profile);
                     Log.e("Glide", "Failed to load image from Firebase Storage", e);
                 });
             } else {
-                // 直接加載 HTTP/HTTPS URL
+
                 Glide.with(context)
                         .load(imageUrl)
                         .placeholder(R.drawable.default_profile)
@@ -78,11 +78,9 @@ public class JobListAdapter extends RecyclerView.Adapter<JobListAdapter.ViewHold
                         .into(holder.imgUserIcon);
             }
         } else {
-            // 沒有圖片 URL，使用默認圖片
             holder.imgUserIcon.setImageResource(R.drawable.default_profile);
         }
 
-        // 設置其他文本內容
         holder.name.setText(helperInfo.getName());
         holder.age.setText("("+ helperInfo.getAge()+"yr)");
         holder.nation.setText(helperInfo.getNationality());

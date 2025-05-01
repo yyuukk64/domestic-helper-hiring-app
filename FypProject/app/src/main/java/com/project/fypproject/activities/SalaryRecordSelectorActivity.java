@@ -168,7 +168,7 @@ public class SalaryRecordSelectorActivity extends AppCompatActivity {
             });
         }
 
-        // 獲取當前月份（1 ~ 12）
+
         int currentMonth = Calendar.getInstance().get(Calendar.MONTH) + 1;
 
         db.collection("receipt")
@@ -180,30 +180,30 @@ public class SalaryRecordSelectorActivity extends AppCompatActivity {
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             String month = document.getString("month");
                             String status = document.getString("status");
-                            // 更新對應月份的圖標
+
                             updateMonthStatusIcon(month, status);
                         }
                     } else {
-                        // 處理錯誤
+
                         task.getException().printStackTrace();
                     }
                 });
 
     }
 
-    // 禁用過去的月份按鈕
+
 //        for (int i = 0; i < currentMonth - 1; i++) {
 //            llMonthButtons[i].setEnabled(false);
 //        }
 
     private void updateMonthStatusIcon(String month, String status) {
         if (monthIdMap.containsKey(month)) {
-            // 獲取對應的 ImageView ID
+
             int imageViewId = monthIdMap.get(month);
             ImageView imageView = findViewById(imageViewId);
             monthStatusMap.put(month, status);
 
-            // 根據狀態設置圖標
+
             switch (status) {
                 case "pending":
                     imageView.setImageResource(R.drawable.icon_edit_light_primary);
@@ -212,7 +212,7 @@ public class SalaryRecordSelectorActivity extends AppCompatActivity {
                     imageView.setImageResource(R.drawable.baseline_done_24);
                     break;
                 default:
-                        imageView.setImageResource(R.drawable.icon_add_circle); // 默認icon
+                        imageView.setImageResource(R.drawable.icon_add_circle);
                     break;
             }
         }

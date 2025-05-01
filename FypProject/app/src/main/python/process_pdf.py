@@ -25,9 +25,7 @@ CHECKMARK_COORDS = {
 }
 
 def is_matching_coords(image, coords):
-    """
 
-    """
     return (
             image["x0"] == coords["x0"] and
             image["y0"] == coords["y0"] and
@@ -36,9 +34,7 @@ def is_matching_coords(image, coords):
     )
 
 def remove_null_and_empty_strings(data):
-    """
 
-    """
     if isinstance(data, list):
         return [remove_null_and_empty_strings(item) for item in data if item not in (None, "")]
     elif isinstance(data, dict):
@@ -47,18 +43,14 @@ def remove_null_and_empty_strings(data):
         return data
 
 def remove_chinese_characters(text):
-    """
 
-    """
     if isinstance(text, str):
 
         return re.sub(r'[\u4e00-\u9fff]', '', text)
     return text
 
 def process_text_remove_chinese(data):
-    """
 
-    """
     if isinstance(data, dict):
         return {key: process_text_remove_chinese(value) for key, value in data.items()}
     elif isinstance(data, list):
@@ -68,9 +60,7 @@ def process_text_remove_chinese(data):
     return data
 
 def extract_pdf_to_json_with_checkmarks(pdf_path):
-    """
 
-    """
     data = {"pages": []}
 
 

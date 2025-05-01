@@ -64,7 +64,6 @@ public class CreateReceiptActivity extends AppCompatActivity {
             year =  String.valueOf(b.getInt("year"));
         }
 
-        // Initialize Firebase
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         //Set Employer Name

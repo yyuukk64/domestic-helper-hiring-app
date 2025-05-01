@@ -172,7 +172,6 @@ public class Register extends AppCompatActivity {
 
     private void setupAgentUI(String userType) {
         if (!"Agent".equals(userType)) {
-            // 唔係 Agent 就唔做野，UI 隱藏
             return;
         }
 
@@ -183,7 +182,7 @@ public class Register extends AppCompatActivity {
         radioGroup.setVisibility(View.VISIBLE);
         llAgentOperator.setVisibility(View.GONE);
 
-        // 整個監聽器 - 視乎個用家係唔係揀咗agent 而去決定show唔show下面嗰啲agent operator
+
         radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
@@ -192,7 +191,7 @@ public class Register extends AppCompatActivity {
                     ObjectAnimator alphaAnimator = ObjectAnimator.ofFloat(llAgentOperator, "alpha", 0f, 1f);
                     alphaAnimator.setDuration(300);
 
-                    ValueAnimator heightAnimator = ValueAnimator.ofInt(0, (int) getResources().getDimension(R.dimen.agent_operator_height)); // 自定義高度
+                    ValueAnimator heightAnimator = ValueAnimator.ofInt(0, (int) getResources().getDimension(R.dimen.agent_operator_height));
                     heightAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                         @Override
                         public void onAnimationUpdate(ValueAnimator animation) {
@@ -267,7 +266,7 @@ public class Register extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         textView = findViewById(R.id.loginNow);
 
-        //喺上一個 Activity 撈返個 User Type 返嚟
+
         // <editor-fold desc="Get User Type">
         Bundle b = getIntent().getExtras();
 
@@ -362,10 +361,10 @@ public class Register extends AppCompatActivity {
                                     if (Objects.equals(Type, "Agent")) {
                                         newAgent newAgentData = new newAgent(firstName, lastName, email, "", isAllowCreateDH, isAllowCreateAgent);
 
-                                        // 將Agent用戶資料存入 Firestore
+
                                         db.collection("users").document(email.toLowerCase(Locale.ROOT)).set(newAgentData)
                                                 .addOnSuccessListener(aVoid -> {
-                                                    mAuth.signOut(); // 登出
+                                                    mAuth.signOut();
                                                     Toast.makeText(Register.this, "A new agent account created successfully", Toast.LENGTH_SHORT).show();
                                                     navigateToLoginPage();
                                                 })
@@ -375,10 +374,10 @@ public class Register extends AppCompatActivity {
                                     } else if (Objects.equals(Type, "Translator")) {
                                         newTranslator newTranslator = new newTranslator(firstName, lastName, email, "");
 
-                                        // 將Agent用戶資料存入 Firestore
+
                                         db.collection("users").document(email.toLowerCase(Locale.ROOT)).set(newTranslator)
                                                 .addOnSuccessListener(aVoid -> {
-                                                    mAuth.signOut(); // 登出
+                                                    mAuth.signOut();
                                                     Toast.makeText(Register.this, "A new agent account created successfully", Toast.LENGTH_SHORT).show();
                                                     navigateToLoginPage();
                                                 })
@@ -388,7 +387,7 @@ public class Register extends AppCompatActivity {
                                     } else {
                                         newUser newUserData = new newUser(Type, firstName, lastName, email, "available", "'");
 
-                                        // 將普通用戶資料存入 Firestore
+
                                         db.collection("users").document(email.toLowerCase(Locale.ROOT)).set(newUserData)
                                                 .addOnSuccessListener(aVoid -> {
                                                     navigateToLoginPage();

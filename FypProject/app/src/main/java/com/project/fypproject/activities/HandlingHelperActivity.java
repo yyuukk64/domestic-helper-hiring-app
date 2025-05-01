@@ -195,7 +195,6 @@ public class HandlingHelperActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 applyFilters();
-                // 加入透明度動畫
                 ObjectAnimator fadeOut = ObjectAnimator.ofFloat(filterLayout, "alpha", 1f, 0f);
                 fadeOut.setDuration(300);
                 fadeOut.addListener(new AnimatorListenerAdapter() {

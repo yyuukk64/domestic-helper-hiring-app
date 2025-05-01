@@ -93,18 +93,18 @@ public class DhHomeFragment extends Fragment {
                         employer = document.getString("employer");
                         LinearLayout mainContainer = view.findViewById(R.id.MySalary_Container);
                         if(employer != null && !employer.trim().isEmpty()){
-                            // 2. 建立新的 LinearLayout
+
                             LinearLayout newLayout = new LinearLayout(getContext());
                             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
-                                    dpToPx(110), // 設定寬度 110dp
-                                    dpToPx(150)  // 設定高度 150dp
+                                    dpToPx(110),
+                                    dpToPx(150)
                             );
-                            layoutParams.setMargins(dpToPx(10), dpToPx(10), dpToPx(10), dpToPx(10)); // 設定 margin
+                            layoutParams.setMargins(dpToPx(10), dpToPx(10), dpToPx(10), dpToPx(10));
                             newLayout.setLayoutParams(layoutParams);
                             newLayout.setOrientation(LinearLayout.VERTICAL);
                             newLayout.setGravity(Gravity.CENTER);
                             newLayout.setId(R.id.btn_MySalary);
-                            newLayout.setBackgroundResource(R.drawable.card); // 設定背景
+                            newLayout.setBackgroundResource(R.drawable.card);
 
                             newLayout.setOnClickListener(new View.OnClickListener() {
                                 @Override
@@ -142,7 +142,6 @@ public class DhHomeFragment extends Fragment {
                                 }
                             });
 
-                            // 3. 建立 ShapeableImageView
                             ShapeableImageView imageView = new ShapeableImageView(getContext());
                             LinearLayout.LayoutParams imgParams = new LinearLayout.LayoutParams(dpToPx(75), dpToPx(75));
                             imageView.setLayoutParams(imgParams);
@@ -151,7 +150,6 @@ public class DhHomeFragment extends Fragment {
                             imageView.setStrokeWidth(1f);
                             imageView.setBackgroundResource(R.drawable.rounded_image_view);
 
-                            // 4. 建立 TextView (MyDomesticHelper_name)
 
                             DocumentReference docRef2 = db.collection("users").document(employer);
                             docRef2.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -173,11 +171,11 @@ public class DhHomeFragment extends Fragment {
                                             textView.setTextSize(16);
                                             textView.setTextColor(Color.BLACK);
 
-                                            // 5. 將 ShapeableImageView 和 TextView 加入 LinearLayout
+
                                             newLayout.addView(imageView);
                                             newLayout.addView(textView);
 
-                                            // 6. 將新建的 LinearLayout 加入 mainContainer
+
                                             mainContainer.addView(newLayout);
                                         }
                                     }

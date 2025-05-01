@@ -278,7 +278,6 @@ public class JobListActivity extends AppCompatActivity {
             public void onClick(View view) {
                 applyFilters();
                 updateFilterHistory();
-                // 加入透明度動畫
                 ObjectAnimator fadeOut = ObjectAnimator.ofFloat(filterLayout, "alpha", 1f, 0f);
                 fadeOut.setDuration(300);
                 fadeOut.addListener(new AnimatorListenerAdapter() {
@@ -359,23 +358,22 @@ public class JobListActivity extends AppCompatActivity {
     }
 
     private void clearAllFilters() {
-        selectedFilters.clear(); // 清空所有已選篩選條件
+        selectedFilters.clear();
 
-        // 重置所有篩選標籤的選中狀態
         for (View label : filterLabels) {
             if (label instanceof TextView) {
                 label.setSelected(false);
             }
         }
 
-        // 更新 RecyclerView 和過濾歷史顯示
-        AllData(); // 重新加載所有數據
-        updateFilterHistory(); // 更新過濾歷史顯示
-        noResultText.setVisibility(View.GONE); // 隱藏無結果文本
+
+        AllData();
+        updateFilterHistory();
+        noResultText.setVisibility(View.GONE);
     }
 
     private void resetLabelSelections() {
-        for (View label : filterLabels) { // filterLabels 是所有篩選項 TextView 的集合
+        for (View label : filterLabels) {
             if (label instanceof TextView) {
                 label.setSelected(false);
             }
@@ -469,7 +467,6 @@ public class JobListActivity extends AppCompatActivity {
                         recyclerView.setVisibility(View.VISIBLE);
                         helperInfoList.clear();
 
-                        // 使用單個查詢獲取所有書籤數據
                         firestore.collection("MaidInfo")
                                 .whereIn(FieldPath.documentId(), MarkedRef)
                                 .get()
@@ -521,7 +518,7 @@ public class JobListActivity extends AppCompatActivity {
                     break;
 
                 case "overseas_experience":
-                    // 處理將在下面進行
+
                     break;
 
                 case "age":
